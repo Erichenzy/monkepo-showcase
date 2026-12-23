@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monkepo · 林间小径</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="compass.svg">
+  <script defer src="map.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <img width="40" height="40" alt="" src="compass.svg">
+    <strong>Monkepo</strong>
+    <span class="tag">存档演示</span>
+    <span id="user"></span>
+    <button id="logout" class="text" hidden>退出</button>
+  </header>
+  <main>
+    <section class="scene" aria-labelledby="trail">
+      <div class="line">
+        <h1 id="trail">林间小径</h1>
+        <span id="status" role="status">地图预览</span>
+      </div>
+      <div class="frame">
+        <canvas aria-label="小狐狸从左下角出发，绕过障碍，到达右上角终点" width="448" height="320"></canvas>
+      </div>
+      <div class="caption">
+        <span id="hint">带小狐狸穿过树林，到达右上角。</span>
+        <output id="coords" aria-label="当前位置"></output>
+      </div>
+    </section>
+    <section class="card">
+      <div id="account">
+        <h2>出发去探险</h2>
+        <p>用测试账号体验自动存档。再次登录时，可以从上次的位置继续。</p>
+        <form>
+          <label for="name">用户名</label>
+          <input id="name" autocomplete="username" placeholder="3–24 位字母、数字或下划线" pattern="[A-Za-z0-9_]{3,24}" maxlength="24" required>
+          <label for="password">密码</label>
+          <input id="password" type="password" placeholder="至少 8 个字符" autocomplete="new-password" minlength="8" maxlength="72" required>
+          <button id="submit">注册并出发</button>
+          <button type="button" class="text" id="switch">已有账号，去登录</button>
+        </form>
+      </div>
+      <div id="game" hidden>
+        <div class="line">
+          <h2>探险记录</h2>
+          <button id="reset" class="text">重新出发</button>
+        </div>
+        <dl>
+          <div><dt>总步数</dt><dd id="steps">0</dd></div>
+          <div><dt>本次请求</dt><dd id="writes">0</dd></div>
+          <div><dt>存档版本</dt><dd id="version">–</dd></div>
+        </dl>
+        <label class="delay"><input type="checkbox" id="delay">模拟 600 ms 回包延迟</label>
+        <div class="pad" aria-label="控制方向">
+          <button data-dir="UP" aria-label="上">↑</button>
+          <button data-dir="LEFT" aria-label="左">←</button>
+          <button data-dir="DOWN" aria-label="下">↓</button>
+          <button data-dir="RIGHT" aria-label="右">→</button>
+        </div>
+        <p class="keys">点击按钮或使用方向键 / WASD</p>
+        <button class="text" id="read">读取最新存档</button>
+      </div>
+      <div id="notice" role="alert"></div>
+    </section>
+  </main>
+</body>
+</html>
